@@ -1,0 +1,56 @@
+/* Centralização */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Card */
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    border-radius: 20px;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .login-card {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+
+    .login-card h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Celulares */
+@media (max-width: 576px) {
+    .login-container {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .login-card {
+        width: 100%;
+        padding: 1.25rem;
+        border-radius: 15px;
+    }
+
+    .login-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .btn,
+    .form-control,
+    .form-floating label {
+        font-size: 0.95rem;
+    }
+
+    #btnTogglePassword {
+        width: 45px !important;
+    }
+}

@@ -1,0 +1,561 @@
+/* ===== REGRAS RESPONSIVAS GLOBAIS ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* Imagens, vídeos e iframes flexíveis */
+img, svg, video, iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== TIPOGRAFIA RESPONSIVA ===== */
+h1, h2, h3, h4, h5, h6 {
+    word-break: break-word;
+    word-wrap: break-word;
+}
+
+@media (max-width: 576px) {
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+    .h1 { font-size: 1.5rem; }
+    .h2 { font-size: 1.25rem; }
+    .h3 { font-size: 1.1rem; }
+}
+
+/* ===== SIDEBAR: TRANSIÇÃO SUAVE ===== */
+.sidebar {
+    transition: transform .3s ease, visibility .3s ease;
+}
+
+/* Mobile: sidebar como overlay rolável */
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 56px);
+        z-index: 1030;
+        background-color: var(--bs-body-bg);
+        overflow: auto;
+        padding-bottom: 20px;
+        transition: left .3s ease;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    /* Força botões de ação a ocuparem largura total no mobile */
+    .d-grid-mobile {
+        display: grid !important;
+        width: 100%;
+    }
+
+    /* Ajusta o padding do navbar no mobile */
+    .navbar {
+        padding: 0.5rem 0.75rem !important;
+    }
+}
+
+/* ===== TABELAS RESPONSIVAS ===== */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+}
+
+@media (max-width: 576px) {
+    .table-responsive {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Tabelas em cards no mobile */
+    .table {
+        font-size: 0.875rem;
+    }
+
+    .table thead {
+        font-size: 0.8125rem;
+    }
+
+    /* Reduz padding de células */
+    .table td, .table th {
+        padding: 0.5rem 0.25rem;
+    }
+
+    /* Esconde colunas não essenciais em telas muito pequenas */
+    .table-col-hide-mobile {
+        display: none !important;
+    }
+
+    /* Empilha botões em tabelas no mobile */
+    .table .d-flex {
+        flex-direction: column !important;
+        gap: 0.25rem !important;
+    }
+    
+    .table .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ===== CARDS E CONTAINERS ===== */
+.card {
+    overflow: hidden;
+}
+
+@media (max-width: 576px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .card-footer {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* ===== ESPAÇAMENTO RESPONSIVO ===== */
+main {
+    padding-bottom: 2rem;
+}
+
+@media (max-width: 576px) {
+    main {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        padding-top: 1rem;
+    }
+
+    .pt-4 { padding-top: 1.25rem; }
+    .px-md-4 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .mb-4 { margin-bottom: 1.5rem; }
+    .mb-3 { margin-bottom: 1rem; }
+}
+
+/* ===== BOTÕES RESPONSIVOS ===== */
+.btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 576px) {
+    .btn {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .btn-lg {
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+    }
+
+    /* Botões em grid vertical no mobile */
+    .d-grid-mobile-full {
+        display: grid !important;
+        gap: 0.5rem;
+    }
+
+    .gap-2 {
+        gap: 0.5rem !important;
+    }
+}
+
+/* ===== FORMULÁRIOS RESPONSIVOS ===== */
+.form-control, .form-select, textarea {
+    max-width: 100%;
+    font-size: 1rem; /* Evita zoom automático em iOS */
+}
+
+@media (max-width: 576px) {
+    .form-label {
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select, textarea {
+        font-size: 1rem;
+        padding: 0.5rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group-append {
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+}
+
+/* ===== ÍCONES ===== */
+.card-icon {
+    font-size: 2.2rem;
+    opacity: .9;
+}
+
+@media (max-width: 576px) {
+    .card-icon {
+        font-size: 1.8rem;
+    }
+
+    .fs-1 { font-size: 2rem; }
+    .fs-2 { font-size: 1.5rem; }
+    .fs-3 { font-size: 1.25rem; }
+    .fs-5 { font-size: 0.875rem; }
+}
+
+/* ===== BADGES E SPANS ===== */
+.badge {
+    display: inline-block;
+    word-break: break-word;
+}
+
+@media (max-width: 576px) {
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.65rem;
+    }
+}
+
+/* ===== FLEXBOX RESPONSIVO ===== */
+.d-flex {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 576px) {
+    .flex-md-row {
+        flex-direction: column;
+    }
+
+    .justify-content-md-end {
+        justify-content: flex-start;
+    }
+
+    .gap-3 {
+        gap: 0.5rem;
+    }
+}
+
+/* ===== MODAIS RESPONSIVOS ===== */
+.modal-dialog {
+    margin: 0.5rem;
+}
+
+@media (max-width: 576px) {
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+    }
+
+    .modal-content {
+        border-radius: 0.5rem;
+    }
+
+    .modal-header {
+        padding: 1rem 0.75rem;
+    }
+
+    .modal-body {
+        padding: 1rem 0.75rem;
+    }
+
+    .modal-footer {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+}
+
+/* ===== ALERTAS ===== */
+.alert {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+}
+
+@media (max-width: 576px) {
+    .alert {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ===== UTILIDADES ===== */
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.text-line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Regra para ocultar elementos do Financeiro via JS para o Sub-gerente */
+.ocultar-financeiro {
+    display: none !important;
+}
+
+/* ===== LINHA DE SEPARAÇÃO RESPONSIVA ===== */
+hr {
+    margin: 1rem 0;
+}
+
+@media (max-width: 576px) {
+    hr {
+        margin: 0.75rem 0;
+    }
+}
+
+/* Estilos da Página de Login */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--bs-body-tertiary);
+    padding: 1rem;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+}
+
+.login-card .bi-scissors {
+    font-size: 3rem;
+}
+
+@media (min-width: 576px) {
+    .login-card {
+        padding: 2.5rem;
+    }
+}
+
+/* Centralizar modais em telas maiores */
+@media (min-width: 768px) {
+    .modal-dialog {
+        display: flex;
+        align-items: center;
+        min-height: calc(100% - 3.5rem);
+        margin: 1.75rem auto;
+    }
+}
+
+/* Ocultar elementos na impressão */
+@media print {
+    .sidebar, .navbar, .btn, .modal, .card-header, form {
+        display: none !important;
+    }
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
+/* ========================================
+   LOGIN MODERNO
+======================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #1e293b 50%,
+            #334155 100%
+        );
+}
+
+.login-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+.login-card {
+    border-radius: 30px !important;
+    padding: 45px !important;
+    background: rgba(255,255,255,.98);
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25) !important;
+}
+
+/* Logo */
+
+.login-card .bi-scissors {
+    font-size: 4rem !important;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Título */
+
+.login-card h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Inputs */
+
+.login-card .form-control {
+    height: 60px;
+    border-radius: 16px !important;
+    border: 2px solid #e5e7eb;
+    font-size: 1rem;
+}
+
+.login-card .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13,110,253,.15);
+}
+
+/* Labels */
+
+.login-card .form-floating label {
+    padding-left: 18px;
+}
+
+/* Botão visualizar senha */
+
+#btnTogglePassword {
+    border-radius: 0 16px 16px 0 !important;
+}
+
+/* Botão Entrar */
+
+.login-card .btn-primary {
+    height: 60px;
+    font-size: 1.1rem;
+    border-radius: 16px !important;
+    transition: .3s;
+}
+
+.login-card .btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* Botão tema */
+
+#themeToggle {
+    height: 50px;
+    border-radius: 14px;
+}
+
+/* Alerta */
+
+.login-card .alert {
+    border-radius: 14px;
+}
+
+/* Texto inferior */
+
+.login-card .text-muted {
+    font-size: .9rem;
+}
+
+/* ========================================
+   RESPONSIVIDADE CELULAR
+======================================== */
+
+@media (max-width: 576px) {
+
+    .login-page {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .login-card {
+        padding: 28px !important;
+        border-radius: 24px !important;
+    }
+
+    .login-card h1 {
+        font-size: 1.6rem;
+    }
+
+    .login-card .bi-scissors {
+        font-size: 3rem !important;
+    }
+
+    .login-card .form-control {
+        height: 56px;
+        font-size: 16px;
+    }
+
+    .login-card .btn-primary {
+        height: 56px;
+        font-size: 1rem;
+    }
+
+    .login-card .small {
+        font-size: .8rem;
+    }
+}
+
+/* Celulares pequenos */
+
+@media (max-width: 380px) {
+
+    .login-card {
+        padding: 22px !important;
+    }
+
+    .login-card h1 {
+        font-size: 1.4rem;
+    }
+
+    .login-card .form-control {
+        height: 52px;
+    }
+
+    .login-card .btn-primary {
+        height: 52px;
+    }
+}
+
+/* Dark mode */
+
+[data-bs-theme="dark"] .login-card {
+    background: #1e293b;
+}
+
+[data-bs-theme="dark"] .login-card h1,
+[data-bs-theme="dark"] .login-card label {
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .login-card .text-muted {
+    color: #cbd5e1 !important;
+}
