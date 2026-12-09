@@ -1,6 +1,6 @@
 # Sistema de Agendamento para Barbearias
 
-Aplicação web de gestão operacional de barbearias em PHP e MySQL, distinta da proposta SaaS multiempresa do [BarberFlow](https://github.com/braien110/barbearia).
+Aplicação web de gestão operacional de barbearias em PHP e MySQL, distinta da proposta SaaS multiempresa do [BarberFlow](https://github.com/braien110/barberflow).
 
 ## Módulos
 - Agenda e agendamentos.
